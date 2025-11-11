@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bright – The Learning Center</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  <link
+      href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        overflow-x: hidden;
+      }
+      .bright-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        z-index: 1000;
+        padding: 1rem 0;
+        transition: background-color 0.4s ease, box-shadow 0.4s ease,
+          padding 0.3s ease;
+      }
+
+      /* Navbar when scrolled */
+      .bright-navbar.scrolled {
+        background-color: #270046 !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 0.6rem 0;
+      }
+
+      .bright-navbar-brand span {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .bright-navbar-brand small {
+        font-size: 1.1rem;
+        color: #f2f2f2;
+        font-weight: 500;
+      }
+
+      .bright-navbar .nav-link {
+        color: white !important;
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-left: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .bright-navbar .nav-link:hover {
+        color: #ffb703 !important;
+      }
+
+      /* ✅ Hero Carousel Styles */
+      .bright-carousel-item {
+        height: 100vh;
+        min-height: 500px;
+        background-position: center;
+        background-size: cover;
+        position: relative;
+        transition: transform 1.5s ease, opacity 1.5s ease !important;
+      }
+
+      .bright-carousel-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(39, 0, 70, 0.6);
+        z-index: 1;
+      }
+
+      .bright-carousel-caption {
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        position: absolute;
+        text-align: center;
+        z-index: 2;
+        width: 90%;
+        max-width: 800px;
+      }
+
+      .bright-carousel-caption h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        line-height: 1.3;
+        animation: bright-fadeDown 1.2s ease;
+      }
+
+      .bright-carousel-caption p {
+        font-size: 1.25rem;
+        color: #eee;
+        margin-top: 1rem;
+        animation: bright-fadeUp 1.2s ease;
+      }
+
+      .bright-btn-lg {
+        font-size: 1.1rem;
+        padding: 0.7rem 1.6rem;
+        border-radius: 50px;
+      }
+
+      /* ✅ Animations */
+      @keyframes bright-fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bright-fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ✅ Responsive Fixes */
+      @media (max-width: 992px) {
+        .bright-carousel-caption h1 {
+          font-size: 2.2rem;
+        }
+        .bright-carousel-caption p {
+          font-size: 1rem;
+        }
+        .bright-btn-lg {
+          font-size: 1rem;
+          padding: 0.6rem 1.4rem;
+        }
+        .bright-navbar-brand span {
+          font-size: 1.6rem;
+        }
+        .bright-navbar-brand small {
+          font-size: 0.9rem;
+        }
+        .bright-carousel-item {
+          height: 80vh;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .bright-carousel-caption {
+          top: 60%;
+          transform: translate(-50%, -50%);
+          padding: 0 10px;
+        }
+        .bright-carousel-caption h1 {
+          font-size: 1.6rem;
+        }
+        .bright-carousel-caption p {
+          font-size: 0.95rem;
+        }
+        .bright-carousel-item {
+          height: 80vh;
+        }
+      }
+      /* Welcome Section */
+      .welcome-section {
+        padding: 5rem 0;
+      }
+
+      .welcome-section h2 {
+        font-weight: 700;
+        color: #270046;
+      }
+
+      .welcome-section p {
+        color: #555;
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      .welcome-img {
+        border-radius: 1rem;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+
+      <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true, // Animate only once per scroll
+        duration: 1000,
+        easing: "ease-in-out",
+      });
+    </script>
+    <!-- ✅ Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bright-navbar">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center bright-navbar-brand"
+          href="#"
+        >
+          <img
+            src="logo2.png"
+            alt="Bright Logo"
+            width="70"
+            height="70"
+            class="me-3 rounded"
+            data-aos="zoom-in"
+          />
+          <div class="d-flex flex-column lh-sm">
+            <span data-aos="zoom-in">BRIGHT</span>
+            <small data-aos="zoom-in">The Learning Center</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#brightNavbarNav"
+          aria-controls="brightNavbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="brightNavbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item"data-aos="zoom-in">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="#">Services</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="#">Gallery</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ✅ Bright Hero Carousel -->
+    <div
+      id="brightHeroCarousel"
+      class="carousel slide carousel-fade"
+      data-bs-ride="carousel"
+      data-bs-interval="4000"
+    >
+      <div class="carousel-inner">
+        <div
+          class="carousel-item active bright-carousel-item"
+          style="
+            background-image: url('https://img.freepik.com/premium-photo/group-happy-playful-indian-children-running-outdoors-park-asian-kids-playing-garden_979520-4960.jpg');
+          "
+        >
+          <div class="carousel-caption bright-carousel-caption">
+            <h1>BUILD A BRIGHTER TOMORROW</h1>
+            <p>
+              Empowering every special-needs child to reach their full
+              potential.
+            </p>
+            <a href="#" class="btn btn-primary bright-btn-lg mt-3"
+              >Our Programs</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="carousel-item bright-carousel-item"
+          style="
+            background-image: url('https://www.worldbank.org/content/dam/photos/780x439/2019/mar-5/IEI_PIC_780p.png');
+          "
+        >
+          <div class="carousel-caption bright-carousel-caption">
+            <h1>Holistic Education & Therapy</h1>
+            <p>
+              Speech, Occupational, Dance, Yoga & Remedial Education under one
+              roof.
+            </p>
+            <a href="#" class="btn btn-outline-light bright-btn-lg mt-3"
+              >Explore More</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="carousel-item bright-carousel-item"
+          style="
+            background-image: url('https://montessorifortoday.com/wp-content/uploads/2021/09/Montessori-Toys-For-1-Year-Old.jpg');
+          "
+        >
+          <div class="carousel-caption bright-carousel-caption">
+            <h1>Every Child Deserves a Chance</h1>
+            <p>Guided by compassion, inclusion, and individualized growth.</p>
+            <a href="#" class="btn btn-primary bright-btn-lg mt-3"
+              >Join Our Mission</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#brightHeroCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#brightHeroCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- ✅ Welcome Section -->
+    <section class="welcome-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img
+              src="https://img.myloview.com/stickers/children-speech-therapy-concept-preschooler-practicing-correct-pronunciation-with-a-female-speech-therapist-700-322928468.jpg"
+              alt="Therapy session at Bright"
+              class="welcome-img"data-aos="zoom-in"
+            />
+          </div>
+
+          <div class="col-lg-6">
+            <h2 class="mb-3" data-aos="fade-left">
+              Welcome to
+              <span style="color: purple">'BRIGHT – The Learning Center'</span>
+            </h2>
+            <p data-aos="fade-left">
+              Our Center offers
+              <strong
+                >Speech Therapy, Occupational Therapy, Remedial Education, Dance
+                Therapy, Yoga Therapy</strong
+              >
+              and other child-specified programs. Younger kids are given
+              <strong>IEP (Individualized Educational Program)</strong> where
+              each child’s skills are assessed and a unique curriculum is
+              created to ensure consistent growth each year.
+            </p>
+            <p data-aos="fade-left">
+              For students taking up <strong>10th and 12th Board Exams</strong>,
+              we offer <strong>NIOS</strong> support with individualized
+              attention to help them achieve academic success.
+            </p>
+            <a href="#" class="btn btn-primary btn-lg mt-3"data-aos="fade-left">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section py-5" style="background-color: #f8f9ff">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-2" style="color: #270046" data-aos="fade-left">Specialisations</h2>
+        <p class="text-muted mb-5" style="font-size: 1.2rem"data-aos="fade-left">Our Services</p>
+
+        <div class="row g-4">
+          <!-- Speech Therapy -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://www.ashaspeechhearingclinic.com/wp-content/uploads/2021/04/Language-Therapy-4.jpg"
+                  class="card-img-top service-img"
+                  alt="Speech Therapy"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Speech Therapy</h5>
+                <p class="card-text mt-3">
+                  It is the assessment and treatment of communication problems
+                  and speech disorders.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Remedial Education -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://storage.moe.gov.tt/wpdevelopment/2023/09/Remedial-Education-Square-Small-Block-500x500.jpg"
+                  class="card-img-top service-img"
+                  alt="Remedial Education"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Remedial Education</h5>
+                <p class="card-text mt-3">
+                  A type of education that helps students who are struggling
+                  academically to catch up to their peers.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Montessori Education -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://theeducationhub.org.nz/wp-content/uploads/2020/06/The-Montessori-approach-scaled.jpg"
+                  class="card-img-top service-img"
+                  alt="Montessori Education"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Montessori Education</h5>
+                <p class="card-text mt-3">
+                  A method of teaching that encourages children to learn through
+                  self-directed activities, collaborative play, and hands-on
+                  learning.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Occupational Therapy -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://www.parmeliaphysio.com.au/wp-content/uploads/2021/07/Parmelia-Physiotherapy-paediatric-childrens-physio-1.jpg"
+                  class="card-img-top service-img"
+                  alt="Occupational Therapy"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Occupational Therapy</h5>
+                <p class="card-text mt-3">
+                  A branch of health care that helps people of all ages who have
+                  physical, sensory, or cognitive problems.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Yoga Therapy -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://imgmedia.lbb.in/media/2020/11/5fb1398b1f40f8584dc24073_1605450123396.jpg"
+                  class="card-img-top service-img"
+                  alt="Yoga Therapy"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Yoga Therapy</h5>
+                <p class="card-text mt-3">
+                  A mind-body practice that focuses on your physical, emotional
+                  and mental health.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Dance Therapy -->
+          <div class="col-md-6 col-lg-4"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div
+              class="card service-card shadow-sm border-0 d-flex flex-column"
+            >
+              <div class="image-wrapper position-relative">
+                <img
+                  src="https://www.lukincenter.com/wp-content/uploads/dance-therapy.jpg"
+                  class="card-img-top service-img"
+                  alt="Dance Therapy"
+                />
+                <div class="overlay"></div>
+              </div>
+              <div
+                class="card-body d-flex flex-column justify-content-center text-start p-4"
+              >
+                <h5 class="card-title fw-bold">Dance Therapy</h5>
+                <p class="card-text mt-3">
+                  A mental health treatment that uses movement to improve a
+                  person's emotional, psychological, and physical well-being.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-outline-primary mt-4 rounded-pill px-4 align-self-center"
+                  >Read more...</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ CSS Styling -->
+    <style>
+      .service-card {
+        transition: all 0.3s ease;
+        border-top: 5px solid #270046;
+        border-radius: 1rem;
+        overflow: hidden;
+        height: 560px;
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(39, 0, 70, 0.25);
+      }
+
+      .image-wrapper {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-img {
+        height: 300px;
+        width: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      /* Purple overlay effect */
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(39, 0, 70, 0.6);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .service-card:hover .overlay {
+        opacity: 1;
+      }
+
+      /* Slight zoom on hover */
+      .service-card:hover .service-img {
+        transform: scale(1.1);
+      }
+
+      .service-card h5 {
+        color: #270046;
+      }
+
+      .btn-outline-primary {
+        border-color: #270046;
+        color: #270046;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: #270046;
+        color: #fff;
+      }
+
+      @media (max-width: 768px) {
+        .service-card {
+          height: auto;
+        }
+
+        .service-img {
+          height: 220px;
+        }
+      }
+    </style>
+
+    <section class="why-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Left Content -->
+          <div class="col-lg-6">
+            <h6 data-aos="fade-right">• WHY CHOOSE US</h6>
+            <h2 data-aos="fade-right">Why you <span>should choose</span> our learning center</h2>
+            <p data-aos="fade-right">
+              At <strong>Bright – The Learning Center</strong>, we provide
+              holistic education and therapy services that ensure every child’s
+              growth, inclusion, and confidence. Our programs are
+              research-backed, compassionate, and designed to unlock each
+              child's full potential.
+            </p>
+
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="why-feature">
+                  <div class="why-icon"data-aos="fade-right">
+                    <i class="bi bi-journal-check"></i>
+                  </div>
+                  <h5 data-aos="fade-right">Extensive Experience</h5>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="why-feature">
+                  <div class="why-icon"data-aos="fade-right">
+                    <i class="bi bi-heart-pulse"></i>
+                  </div>
+                  <h5 data-aos="fade-right">All-round Care</h5>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="why-feature">
+                  <div class="why-icon"data-aos="fade-right">
+                    <i class="bi bi-lightning-charge"></i>
+                  </div>
+                  <h5 data-aos="fade-right">Proven Trackrecord</h5>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="why-feature">
+                  <div class="why-icon"data-aos="fade-right">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <h5 data-aos="fade-right">Scientific Methods</h5>
+                </div>
+              </div>
+            </div>
+
+            <button class="why-btn mt-3"data-aos="fade-right">Contact Now</button>
+          </div>
+
+          <!-- Right Image -->
+          <div class="col-lg-6">
+            <div class="why-image-container">
+              <img src="img1.webp" alt="Learning Center Discussion" data-aos="zoom-in" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bright-testimonial">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Left Heading -->
+          <div class="col-lg-5 text-lg-start text-center">
+            <h2 data-aos="fade-right">What People<br />Say About Us</h2>
+          </div>
+
+          <!-- Right Carousel -->
+          <div class="col-lg-7">
+            <div
+              id="brightTestimonialCarousel"
+              class="carousel slide bright-carousel"
+              data-bs-ride="carousel"
+              data-bs-interval="6000"
+            >
+              <div class="carousel-inner" data-aos="zoom-in">
+                <!-- Testimonial 1 -->
+                <div class="carousel-item active">
+                  <p class="bright-testimonial-text">
+                    “Over the past two years, my daughter has been studying in
+                    Bright the learning centre. Her writing skills have improved
+                    significantly, she engages positively with her peers, and
+                    her ability to focus on her studies has grown. The dedicated
+                    staff truly cater to each child's unique needs. I highly
+                    recommend Bright Learning Center to other parents seeking an
+                    excellent educational experience for their children.”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://thumbs.dreamstime.com/b/minimalist-flat-design-vector-illustration-male-avatar-user-profile-icon-graphic-features-bust-faceless-man-406749175.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Sindhuja Sankara</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="carousel-item">
+                  <p class="bright-testimonial-text">
+                    “This is an excellent learning center for special kids. All
+                    the staff are very friendly and approachable, which makes
+                    kids excited to come there. They have a structured approach
+                    to teaching and plan ahead.”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://thumbs.dreamstime.com/b/minimalist-flat-design-vector-illustration-male-avatar-user-profile-icon-graphic-features-bust-faceless-man-406749175.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Mohan Kumar S</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="carousel-item">
+                  <p class="bright-testimonial-text">
+                    “Three months ago, our son (3 years old) couldn’t say a
+                    single word. After joining Bright – The Learning Center, he
+                    now speaks sentences in both English and Tamil. Their speech
+                    therapist Akila and the entire team have helped our child
+                    tremendously. Thank you for your dedication and care!”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://as2.ftcdn.net/jpg/05/33/34/71/1000_F_533347106_9tYF99rWNjlR4YBAxrFYKHL7ejwZ2i6J.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Priyanka Yuvarajan</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="carousel-item">
+                  <p class="bright-testimonial-text">
+                    “This is one of the very few centers where parents are
+                    allowed to be a part of the training. The doctor gives
+                    constructive tips for home practice. Within a month, my
+                    daughter began expressing herself in single words. Every
+                    child gets personalized attention here.”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://as2.ftcdn.net/jpg/05/33/34/71/1000_F_533347106_9tYF99rWNjlR4YBAxrFYKHL7ejwZ2i6J.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Amudha Eswarir</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="carousel-item">
+                  <p class="bright-testimonial-text">
+                    “This center allows parents to take part in training
+                    sessions. We receive valuable guidance and tips from
+                    therapists Ms. Akila and Ms. Pavithra. Our child has shown
+                    great improvement after their therapy sessions. Thank you
+                    for your wonderful support!”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://thumbs.dreamstime.com/b/minimalist-flat-design-vector-illustration-male-avatar-user-profile-icon-graphic-features-bust-faceless-man-406749175.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Aravindan Selvaraj</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="carousel-item">
+                  <p class="bright-testimonial-text">
+                    “Bright Learning Center is fantastic! My child has shown
+                    significant development in speech and behavior. Thanks to
+                    the entire Bright team — especially Akila and Pavithra — for
+                    their care and support.”
+                  </p>
+                  <div class="bright-author">
+                    <img
+                      src="https://as2.ftcdn.net/jpg/05/33/34/71/1000_F_533347106_9tYF99rWNjlR4YBAxrFYKHL7ejwZ2i6J.jpg"
+                      alt="Client"
+                    />
+                    <div>
+                      <h5>Thulasi E</h5>
+                      <span>Parent</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carousel Indicators -->
+              <div class="carousel-indicators mt-4">
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="0"
+                  class="active"
+                  aria-current="true"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="1"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="2"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="3"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="4"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#brightTestimonialCarousel"
+                  data-bs-slide-to="5"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container py-5 position-relative">
+      <h2 class="text-center fw-bold mb-4" style="color: #4b0082" data-aos="fade-up"
+     data-aos-duration="3000">
+        Achievements
+      </h2>
+
+      <div id="brightCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+                <div class="card card1 h-100">
+                  <img src="p2.jpg" class="card-img-top" alt="Match" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum species of butterflies identified by
+                      a child in one minute
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      The record for identifying the maximum species of
+                      butterflies in one minute was set by
+                      <strong>A. Adhithvi</strong> of Chennai, Tamil Nadu. She
+                      identified and recalled 51 species in one minute, at age 9
+                      years, 6 months, and 21 days, confirmed on October 28,
+                      2024.<br />
+                      <strong
+                        >Adhithvi is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017.</strong
+                      ><br />
+                      <strong>This is Adhithvi's third record.</strong><br />
+                      <strong>1st:</strong> Maximum English reverse words read
+                      by a child.<br />
+                      <strong>2nd:</strong> Maximum Tamil reverse words read by
+                      a child in 5 minutes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6 d-none d-md-block"data-aos="zoom-in">
+                <div class="card card1 h-100">
+                  <img
+                    src="p1.jpg"
+                    class="card-img-top"
+                    alt="Champions League"
+                  />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum reverse Tamil words read normally in
+                      5 minutes
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      Maximum reverse words in Tamil read normally by a child in
+                      5 minutes The record for reading normally the maximum
+                      number of reverse words in Tamil in 5 minutes was set by
+                      A. Adhithvi (born on April 7, 2015) of Chennai, Tamil
+                      Nadu. She read 287 reverse words normally in Tamil in 5
+                      minutes, by viewing the reverse words on a laptop screen,
+                      at the age of 8 years, 9 months and 2 days, as confirmed
+                      on January 9, 2024.
+                    </p>
+                    <br />
+                    <strong
+                      >Adhithvi is a student of BRIGHT-The Learning Center &
+                      Early Invention Services India since 2017.</strong
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-none d-lg-block"data-aos="zoom-in">
+                <div class="card card1 h-100">
+                  <img src="p5.jpg" class="card-img-top" alt="Juventus" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum reversed English words read by a
+                      child
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      The record for reading the maximum number of reversed
+                      English words was set by A. Adhithvi (born on April 7,
+                      2015) of Chennai, Tamil Nadu. She read 503 reversed
+                      English words from right to left with the correct name,
+                      including effarig (giraffe), ecnalubma (ambulance),
+                      ylfrettub (butterfly), elppa (apple) and others in 10
+                      minutes, by looking at the reversed words on a laptop
+                      screen, at the age of 8 years, 6 months and 21 days, as
+                      confirmed on October 28, 2023.<br />
+                      <br />
+                      <strong
+                        >Adhithvi is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017.</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-lg-4 col-md-6">
+                <div class="card card1 h-100">
+                  <img src="i1.jpg" class="card-img-top" alt="Player" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum reverse sentences in English read by
+                      a child in 5 minutes.
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      The record for reading the maximum reverse sentences in
+                      English in 5 minutes was set by Asvanth B, (born on
+                      January 26, 2013) of Kancheepuram, Tamil Nadu. He read 92
+                      reverse sentences in English in 5 minutes ('afos eht rednu
+                      syek ym dnuof I' read correctly as 'I found my keys under
+                      the sofa') in the correct manner by viewing the reversed
+                      sentences on a laptop screen, at the age of 11 years, 10
+                      months and 18 days, as confirmed on December 13, 2024.
+                      <br /><br />
+                      <strong
+                        >Adhithvi is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017.</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6 d-none d-md-block">
+                <div class="card card1 h-100">
+                  <img src="i2.jpg" class="card-img-top" alt="Football" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum calendar days recalled by a child in
+                      25 years
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for recalling the maximum number of calendar
+                      days in 25 years was set by R. S. Dharaneesh (born on Feb
+                      21, 2014) of Salem, Tamil Nadu. He correctly recalled 60
+                      calendar days in 25 years (using mental calculation) in 3
+                      minutes and 30 seconds by hearing the random dates from
+                      2000 to 2025, at the age of 10 years, 8 months and 9 days,
+                      as confirmed on October 30, 2024. Co Rec CO
+                      <br />
+                      <strong
+                        >Dharaneesh is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017</strong
+                      >
+                      <br />
+                      <strong>This is Dharaneesh's third record.</strong>
+
+                      <br />
+                      <strong>1st</strong> - Fastest kid to recite all the
+                      countries, capital and their currency -
+                      <strong>Kalam Book of Records.</strong> <br /><strong
+                        >2nd</strong
+                      >
+                      Fastest kid to recite all the countries, -capital and
+                      their currency - <strong>India Book of Record.</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-none d-lg-block">
+                <div class="card card1 h-100">
+                  <img src="i3.jpg" class="card-img-top" alt="Stadium" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Fastest reciting of country, capital and its
+                      currencies in the least time by young genius boy
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      Kalam's World Records approves this Record in the
+                      individual attempt Unique category in the title of
+                      'FASTEST RECITING OF COUNTRY, CAPITAL, AND ITS CURRENCIES
+                      IN THE LEAST TIME BY YOUNG GENIUS ΒΟΥ'.
+                      <br /><strong
+                        >Daraneesh is a student of BRIGHT-The Learning Center &
+                        Early Intervention Services India since 2017.</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-lg-4 col-md-6">
+                <div class="card card1 h-100">
+                  <img src="i4.jpg" class="card-img-top" alt="Player" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: 'Maximum inventors with inventions named in
+                      one minute by a kid.
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      The record for naming the maximum inventors with
+                      inventions in one minute was set by Sai Anakeesan
+                      Nathamuni Suresh (born on October 02, 2018) of Chennai,
+                      Tamil Nadu. He recited the names of 26 inventors with
+                      their inventions in one minute, at the age of 6 years, 2
+                      months and 26 days, as confirmed on December 28, 2024.
+                      <br />
+                      <strong
+                        >Sai Anakeesan Nathamuni Suresh is a student of
+                        BRIGHT-The Learning Center & Early Invention Services
+                        India.</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6 d-none d-md-block">
+                <div class="card card1 h-100">
+                  <img src="i5.jpg" class="card-img-top" alt="Football" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum car brands with their respective
+                      founders recited by a kid
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for reciting the names of the maximum number of
+                      car brands with their respective founders was set by
+                      Ishaan Adithya (born on May 08, 2018) of Chennai, Tamil
+                      Nadu. He recited the names of 50 car brands with their
+                      respective founders in 1 minute and 32 seconds at the age
+                      of 6 years, 7 months and 27 days, as confirmed on January
+                      4, 2025.
+                      <br /><br />
+                      <strong>
+                        Ishaan Adithya is a student of BRIGHT-The Learning
+                        Center & Early Invention Services India
+                      </strong>
+                      <br />
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-none d-lg-block">
+                <div class="card card1 h-100">
+                  <img src="i6.jpg" class="card-img-top" alt="Stadium" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum train cartoon characters of 'Thomas
+                      and Friends' series identified by a child
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for identifying the maximum number of train
+                      cartoon characters of 'Thomas and Friends' series was set
+                      by Hari Pranav Sathish Raja (born on January 6, 2015) of
+                      Chennai, Tamil Nadu. He identified and named 99 train
+                      cartoon characters of 'Thomas and Friends' series in 2
+                      minutes and 21 seconds by viewing the images of train
+                      cartoon characters on a laptop screen, at the age of 10
+                      years, 2 months and 1 day, as confirmed on March 7, 2025
+                      <br /><strong
+                        >Hari Pranav Sathish is a student of BRIGHT-The Learning
+                        Center & Early Invention Services India since
+                        2022</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-lg-4 col-md-6">
+                <div class="card card1 h-100">
+                  <img src="i7.jpeg" class="card-img-top" alt="Player" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      <!-- Record Title: 'Maximum inventors with inventions named in
+                      one minute by a kid. -->
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      C. V. Ram Saravanan (born on December 16, 2009) of
+                      Tiruvallur, Tamil Nadu, is titled as 'IBR Achiever' for
+                      forming 40 English words (on four slides) in 13 minutes
+                      and 7 seconds, using scrabble tiles, at the age of 15
+                      years and 3 months, as confirmed on March 22, 2025.
+                      <br />
+                      <strong
+                        >Ram Saravanan is a student of BRIGHT-The Learning
+                        Center, Early Invention Services India & BRIGHT Special
+                        School since 2018</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6 d-none d-md-block">
+                <div class="card card1 h-100">
+                  <img src="i8.jpeg" class="card-img-top" alt="Football" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Fastest child to recall the English
+                      translation of one hundred Spanish words
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for being the fastest to recall the English
+                      translation of one hundred Spanish words was set by
+                      Tanmayaasree T. (born on July 17, 2013) of Chennai, Tamil
+                      Nadu. She recalled the English translation of 100 Spanish
+                      words in 1 minute and 55 seconds by viewing the Spanish
+                      words on a laptop screen, at the age of 11 years, 8 months
+                      and 8 days, as confirmed on March 25, 2025.
+                      <br /><br />
+                      <strong>
+                        Tanmayaasree is a student of BRIGHT-The Learning Center
+                        & Early Invention Services India since 2021
+                      </strong>
+                      <br />
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-none d-lg-block">
+                <div class="card card1 h-100">
+                  <img src="i9.jpg" class="card-img-top" alt="Stadium" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum colours with different shades
+                      identified by a child
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for identifying the maximum number of colours
+                      with different shades was set by A. Adhithvi (born on
+                      April 7, 2015) of Chennai, Tamil Nadu. She identified and
+                      recalled the names of 62 colours with different shades in
+                      alphabetical order in 54 seconds by viewing the images of
+                      Alice Blue, Army Green, Cadmium Green and other colours on
+                      a laptop screen, at the age of 10 years, 2 months and 10
+                      days, as confirmed on June 17, 2025.
+                      <br /><strong
+                        >Adhithvi is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 5 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-lg-4 col-md-6">
+                <div class="card card1 h-100">
+                  <img src="i10.jpg" class="card-img-top" alt="Player" />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Fastest child to identify all international
+                      maritime signal flags
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2017 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> India Book of Records
+                    </div>
+                    <p class="card-text">
+                      The record for being the fastest to identify all
+                      international maritime signal flags was set by Asvanth
+                      Balasubramaniyam (born on January 26, 2013) of Chennai,
+                      Tamil Nadu. He identified all 40 international maritime
+                      signal flags and recalled the meanings of all flags in 1
+                      minute and 8 seconds by viewing the images of flags on a
+                      laptop screen, at the age of 12 years and 7 months, as
+                      confirmed on August 26, 2025.
+                      <br />
+                      <strong
+                        >Asvanth is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India.</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 
+              <div class="col-lg-4 col-md-6 d-none d-md-block">
+                <div class="card card1 h-100">
+                  <img
+                    src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?auto=format&fit=crop&w=900&q=80"
+                    class="card-img-top"
+                    alt="Football"
+                  />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Fastest child to recall the English
+                      translation of one hundred Spanish words
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for being the fastest to recall the English
+                      translation of one hundred Spanish words was set by
+                      Tanmayaasree T. (born on July 17, 2013) of Chennai, Tamil
+                      Nadu. She recalled the English translation of 100 Spanish
+                      words in 1 minute and 55 seconds by viewing the Spanish
+                      words on a laptop screen, at the age of 11 years, 8 months
+                      and 8 days, as confirmed on March 25, 2025.
+                      <br /><br />
+                      <strong>
+                        Tanmayaasree is a student of BRIGHT-The Learning Center
+                        & Early Invention Services India since 2021
+                      </strong>
+                      <br />
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-none d-lg-block">
+                <div class="card card1 h-100">
+                  <img
+                    src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
+                    class="card-img-top"
+                    alt="Stadium"
+                  />
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="blog-title">
+                      Record Title: Maximum colours with different shades
+                      identified by a child
+                    </h5>
+                    <div class="meta-info mb-2">
+                      <i class="bi bi-calendar"></i> 2 Nov, 2022 &nbsp;&nbsp;
+                      <i class="bi bi-folder"></i> Football
+                    </div>
+                    <p class="card-text">
+                      The record for identifying the maximum number of colours
+                      with different shades was set by A. Adhithvi (born on
+                      April 7, 2015) of Chennai, Tamil Nadu. She identified and
+                      recalled the names of 62 colours with different shades in
+                      alphabetical order in 54 seconds by viewing the images of
+                      Alice Blue, Army Green, Cadmium Green and other colours on
+                      a laptop screen, at the age of 10 years, 2 months and 10
+                      days, as confirmed on June 17, 2025.
+                      <br /><strong
+                        >Adhithvi is a student of BRIGHT-The Learning Center &
+                        Early Invention Services India since 2017</strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Controls (Exact same position) -->
+        <button
+          class="bright-carousel-prev"
+          type="button"
+          data-bs-target="#brightCarousel"
+          data-bs-slide="prev"
+        >
+          <span
+            class="carousel-control-prev-icon bright-prev-icon"
+            aria-hidden="true"
+          ></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button
+          class="bright-carousel-next"
+          type="button"
+          data-bs-target="#brightCarousel"
+          data-bs-slide="next"
+        >
+          <span
+            class="carousel-control-next-icon bright-next-icon"
+            aria-hidden="true"
+          ></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h2 class="text-center fw-bold mb-3" style="color: #4b0082">
+        Events & Accolades
+      </h2>
+      <h4 class="text-center fw-bold mb-4">Hardwork & Rewards</h4>
+
+      <div class="row g-4">
+        <!-- Repeat for all 14 images -->
+        <!-- Image 1 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a1.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a1.webp" alt="Image 1" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a2.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a2.webp" alt="Image 2" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a3.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a3.webp" alt="Image 3" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a4.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a4.webp" alt="Image 4" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a5.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a5.webp" alt="Image 5" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 6 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a6.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a6.webp" alt="Image 6" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 7 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a7.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a7.webp" alt="Image 7" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 8 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a8.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a8.webp" alt="Image 8" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 9 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a9.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a9.webp" alt="Image 9" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 10 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a10.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a10.webp" alt="Image 10" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 11 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a11.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a11.webp" alt="Image 11" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 12 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a12.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a12.webp" alt="Image 12" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 13 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a13.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a13.webp" alt="Image 13" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Image 14 -->
+        <div class="col-lg-4 col-md-6"data-aos="zoom-in">
+          <div
+            class="purple-img-box"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+            data-bs-img="image/a14.webp"
+            style="
+              background: url('https://assets-global.website-files.com/5a9ee6416e90d20001b20038/64c15032a90fafad1f5cb935__5-p-1600.jpg');
+            "
+          >
+            <img src="image/a14.webp" alt="Image 14" />
+            <div class="purple-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Modal for image preview -->
+    <div
+      class="modal fade"
+      id="imageModal"
+      tabindex="-1"
+      aria-labelledby="imageModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <img src="" id="modalImage" class="modal-img" alt="Preview" />
+        </div>
+      </div>
+    </div>
+
+    <section class="bright-stats bright-bg">
+      <div class="container">
+        <div class="row justify-content-center text-center align-items-center">
+          <!-- Stat 1 -->
+          <div class="col-lg-3 col-md-6 mb-4 bright-stat-item" data-aos="fade-up"
+     data-aos-duration="3000">
+            <div class="bright-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="bright-number">20+</div>
+            <div class="bright-label">Years Of Experience</div>
+            <div class="bright-divider"></div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="col-lg-3 col-md-6 mb-4 bright-stat-item"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div class="bright-icon">
+              <i class="bi bi-book-fill"></i>
+            </div>
+            <div class="bright-number">5+</div>
+            <div class="bright-label">Medical Specialists</div>
+            <div class="bright-divider"></div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="col-lg-3 col-md-6 mb-4 bright-stat-item"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div class="bright-icon">
+              <i class="bi bi-person-heart"></i>
+            </div>
+            <div class="bright-number">3+</div>
+            <div class="bright-label">Modern Rooms</div>
+            <div class="bright-divider"></div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="col-lg-3 col-md-6 mb-4 bright-stat-item"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div class="bright-icon">
+              <i class="bi bi-award-fill"></i>
+            </div>
+            <div class="bright-number">500+</div>
+            <div class="bright-label">Happier Children</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🤍 Learning Section -->
+    <section class="bright-learning bright-bg">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Left Image -->
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <img
+              src="image/a17.webp"
+              alt="Children Learning"
+              class="bright-image"data-aos="fade-up"
+     data-aos-duration="3000"
+            />
+          </div>
+
+          <!-- Right Content -->
+          <div class="col-lg-6"data-aos="fade-up"
+     data-aos-duration="3000">
+            <div class="bright-content">
+              <h2>BRIGHT – The Learning Center</h2>
+              <h5>Building a Brighter Tomorrow</h5>
+
+              <div class="accordion" id="brightAccordion">
+                <!-- Accordion Item 1 -->
+                <div class="bright-accordion-item accordion-item">
+                  <h2 class="accordion-header" id="headingProblems">
+                    <button
+                      class="accordion-button bright-accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseProblems"
+                      aria-expanded="true"
+                      aria-controls="collapseProblems"
+                    >
+                      Problems Children Have
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseProblems"
+                    class="accordion-collapse collapse show"
+                    aria-labelledby="headingProblems"
+                    data-bs-parent="#brightAccordion"
+                  >
+                    <div class="accordion-body bright-accordion-body">
+                      <ul class="list-unstyled mb-0">
+                        <li>• Autism</li>
+                        <li>
+                          • ADHD (Attention Deficit Hyperactivity Disorder)
+                        </li>
+                        <li>• CAPD (Central Auditory Processing Disorder)</li>
+                        <li>• Dyslexia</li>
+                        <li>• Speech and Language Delays</li>
+                        <li>• Cognitive Delays</li>
+                        <li>• Social and Emotional Delays</li>
+                        <li>• Sensory Processing Delays</li>
+                        <li>• Speech and Language Disorders</li>
+                        <li>• Other Developmental Delays</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accordion Item 2 -->
+                <div class="bright-accordion-item accordion-item">
+                  <h2 class="accordion-header" id="headingSolutions">
+                    <button
+                      class="accordion-button collapsed bright-accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseSolutions"
+                      aria-expanded="false"
+                      aria-controls="collapseSolutions"
+                    >
+                      Solutions We Have
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseSolutions"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="headingSolutions"
+                    data-bs-parent="#brightAccordion"
+                  >
+                    <div class="accordion-body bright-accordion-body">
+                      <ul class="list-unstyled mb-0">
+                        <li>• Speech Therapy</li>
+                        <li>• Remedial Education</li>
+                        <li>• Dance Therapy</li>
+                        <li>• Yoga Therapy</li>
+                        <li>• Occupational Therapy</li>
+                        <li>• Montessori Education</li>
+                        <li>• NIOS Schooling Facility</li>
+                        <li>• Developmental Delay Treatments</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accordion Item 3 -->
+                <div class="bright-accordion-item accordion-item">
+                  <h2 class="accordion-header" id="headingMission">
+                    <button
+                      class="accordion-button collapsed bright-accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseMission"
+                      aria-expanded="false"
+                      aria-controls="collapseMission"
+                    >
+                      Our Mission
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseMission"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="headingMission"
+                    data-bs-parent="#brightAccordion"
+                  >
+                    <div class="accordion-body bright-accordion-body">
+                      Our mission is to provide individualized care and learning
+                      opportunities to help every child unlock their potential,
+                      build confidence, and achieve holistic development.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+      <section class="team-section" style="background-color: #f7defc;">
+      <div class="container">
+        <!-- Section Title -->
+        <div class="section-title">
+          <h2 data-aos="zoom-in">Meet Our Team</h2>
+          <p data-aos="zoom-in">Our Specialists</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <!-- Member 1 -->
+          <div class="col-lg-4 col-md-6 mb-5"data-aos="zoom-in">
+            <div class="team-card">
+              <img
+                src="image/Akila-1.webp"
+                alt="DR.AKILA PALANI"
+                class="team-img"
+              />
+              <div class="team-info">
+                <h5 class="team-name">DR. AKILA PALANI</h5>
+                <p class="team-role">Speech Language Pathologist</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="col-lg-4 col-md-6 mb-5"data-aos="zoom-in">
+            <div class="team-card">
+              <img
+                src="image/im.jpg"
+                alt="MS.PAVITHRA PALANI"
+                class="team-img"
+              />
+              <div class="team-info">
+                <h5 class="team-name">MS. PAVITHRA PALANI</h5>
+                <p class="team-role">Remedial Educator</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="col-lg-4 col-md-6 mb-5"data-aos="zoom-in">
+            <div class="team-card">
+              <img
+                src="image/img3.jpg"
+                alt="MS.DEVI PALANI"
+                class="team-img"
+              />
+              <div class="team-info">
+                <h5 class="team-name">MS. DEVI PALANI</h5>
+                <p class="team-role">Montessori Educator</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+      <footer data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- Logo & Description -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo">
+              <h4>BRIGHT - The Learning Center</h4>
+              <p>
+                A holistic therapy center for children with all forms of
+                developmental delay. Empowering every child to shine brighter.
+              </p>
+
+              <div class="social-icons mt-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h5>Menu</h5>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Gallery</a></li>
+              <!-- <li><a href="#">Blog</a></li> -->
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Opening Hours</h5>
+            <p><i class="bi bi-clock"></i> Monday - Friday: 7 A.M - 6 P.M</p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Contact</h5>
+            <p>
+              <i class="bi bi-geo-alt"></i> 15th Cross Street, TNHB, Nolambur,
+              Ambattur Industrial Estate,<br />
+              Chennai, Tamil Nadu
+            </p>
+            <p><i class="bi bi-telephone"></i> Ph: 9283127274</p>
+            <p>
+              <i class="bi bi-envelope"></i>
+              <a
+                href="mailto:contact@shinebrightautism.org"
+                style="color: #fff; text-decoration: none"
+                >contact@shinebrightautism.org</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        © 2025 BRIGHT - The Learning Center. All Rights Reserved.
+      </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ Navbar Scroll Script -->
+    <script>
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+    </script>
+    <script>
+      // Show image in modal when clicked
+      const imageModal = document.getElementById("imageModal");
+      const modalImage = document.getElementById("modalImage");
+
+      imageModal.addEventListener("show.bs.modal", function (event) {
+        const trigger = event.relatedTarget;
+        const imgSrc = trigger.getAttribute("data-bs-img");
+        modalImage.src = imgSrc;
+      });
+    </script>
+  </body>
+</html>
