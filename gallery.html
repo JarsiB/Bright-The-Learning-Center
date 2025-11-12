@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRIGHT - The Learning Center</title>
+
+    <!-- Bootstrap & AOS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        color: #333;
+        background-color: #f8f9fc;
+        overflow-x: hidden;
+      }
+
+      /* ===== NAVBAR ===== */
+      .bright-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        z-index: 1000;
+        padding: 1rem 0;
+        transition: background-color 0.4s ease, box-shadow 0.4s ease,
+          padding 0.3s ease;
+      }
+
+      .bright-navbar.scrolled {
+        background-color: #270046 !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 0.6rem 0;
+      }
+
+      .bright-navbar-brand span {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .bright-navbar-brand small {
+        font-size: 1.1rem;
+        color: #f2f2f2;
+        font-weight: 500;
+      }
+
+      .bright-navbar .nav-link {
+        color: white !important;
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-left: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .bright-navbar .nav-link:hover {
+        color: #ffb703 !important;
+      }
+
+      /* ===== HERO ===== */
+      .gallery-hero {
+        position: relative;
+        height: 85vh;
+        background: linear-gradient(
+            rgba(75, 0, 130, 0.6),
+            rgba(111, 66, 193, 0.7)
+          ),
+          url("https://img.freepik.com/premium-photo/elegant-purple-abstract-wallpaper-purple-background_692702-13930.jpg?w=740")
+            center/cover no-repeat;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .gallery-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .gallery-hero p {
+        font-size: 1.2rem;
+        color: #f2e9ff;
+        margin-top: 15px;
+      }
+
+      .wave-divider {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+      }
+
+      /* ===== GALLERY SECTION ===== */
+      .gallery-section {
+        background: #faf8ff;
+        position: relative;
+        /* padding: 80px 0; */
+      }
+
+      .gallery-title {
+        color: #4b0082;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .gallery-subtitle {
+        color: #6f42c1;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        text-align: center;
+      }
+
+      .nav-pills .nav-link {
+        border-radius: 30px;
+        border: 2px solid #6f42c1;
+        font-weight: 600;
+        color: #4b0082;
+        margin: 5px;
+        transition: 0.3s;
+      }
+
+      .nav-pills .nav-link.active {
+        background: linear-gradient(90deg, #6f42c1, #4b0082);
+        color: #fff !important;
+        border-color: transparent;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(111, 66, 193, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .gallery-item .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(75, 0, 130, 0.1),
+          rgba(111, 66, 193, 0.8)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        border-radius: 15px;
+      }
+
+      .gallery-item:hover .overlay {
+        opacity: 1;
+      }
+
+      .gallery-item h5 {
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      }
+
+   
+
+      /* ===== Responsive ===== */
+      @media (max-width: 768px) {
+        .gallery-hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .gallery-hero p {
+          font-size: 1rem;
+        }
+
+        .gallery-section {
+          padding: 50px 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bright-navbar">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center bright-navbar-brand"
+          href="#"
+        >
+          <img
+            src="logo2.png"
+            alt="Bright Logo"
+            width="70"
+            height="70"
+            class="me-3 rounded"
+            data-aos="zoom-in"
+          />
+          <div class="d-flex flex-column lh-sm">
+            <span data-aos="zoom-in">BRIGHT</span>
+            <small data-aos="zoom-in">The Learning Center</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#brightNavbarNav"
+          aria-controls="brightNavbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="brightNavbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item" data-aos="zoom-in">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="gallery-hero">
+      <div class="text-center" data-aos="fade-up">
+        <h1>Our Gallery</h1>
+        <p>Where Learning, Joy, and Growth Come to Life</p>
+      </div>
+
+      <!-- Wave Divider -->
+      <svg
+        class="wave-divider"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1440 320"
+      >
+        <path
+          fill="#fff"
+          fill-opacity="1"
+          d="M0,224L48,218.7C96,213,192,203,288,186.7C384,171,480,149,576,149.3C672,149,768,171,864,181.3C960,192,1056,192,1152,181.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+        ></path>
+      </svg>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section class="gallery-section bg-white">
+      <div class="container">
+        <h2 class="gallery-title" data-aos="fade-up">
+          Explore Our Learning Spaces
+        </h2>
+        <p
+          class="gallery-subtitle"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          Our environment is designed to nurture growth — from outdoor
+          adventures to creative indoor learning.
+        </p>
+
+        <!-- Tabs -->
+        <ul
+          class="nav nav-pills justify-content-center mb-5 flex-wrap"
+          id="gallery-tab"
+          role="tablist"
+        >
+        <li class="nav-item" role="presentation">
+  <button
+    class="nav-link active d-flex align-items-center gap-2"
+    id="outdoor-tab"
+    data-bs-toggle="pill"
+    data-bs-target="#outdoor"
+    type="button"
+    role="tab"
+  >
+    <i class="bi bi-tree-fill"></i> Outdoors Fun & Activities
+  </button>
+</li>
+<li class="nav-item" role="presentation">
+  <button
+    class="nav-link d-flex align-items-center gap-2"
+    id="indoor-tab"
+    data-bs-toggle="pill"
+    data-bs-target="#indoor"
+    type="button"
+    role="tab"
+  >
+    <i class="bi bi-house-heart-fill"></i> Indoors Care & Development
+  </button>
+</li>
+
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content mb-5" id="gallery-tabContent">
+          <!-- OUTDOOR -->
+          <div class="tab-pane fade show active" id="outdoor" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                <div class="gallery-item">
+                  <img src="image/o1.webp" alt="Outdoor Activity" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="gallery-item">
+                  <img src="image/o2.webp" alt="Playground Fun" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="gallery-item">
+                  <img src="image/o3.webp" alt="Nature Walks" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="gallery-item">
+                  <img src="image/o4.webp" alt="Group Activities" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="gallery-item">
+                  <img src="image/o5.webp" alt="Field Trips" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o6.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <!--  -->
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o7.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o8.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o9.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o10.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o11.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o12.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o13.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o14.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o15.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <!--  -->
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o19.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o20.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <!-- <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o21.webp" alt="Sports Day" />
+                  <div class="overlay"><h5>Sports Day</h5></div>
+                </div>
+              </div> -->
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/o22.webp" alt="Sports Day" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INDOOR -->
+          <div class="tab-pane fade" id="indoor" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                <div class="gallery-item">
+                  <img src="image/in1.webp" alt="Therapy Room" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="gallery-item">
+                  <img src="image/in2.webp" alt="Learning Zone" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="gallery-item">
+                  <img src="image/in3.webp" alt="Sensory Play" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="gallery-item">
+                  <img src="image/in4.webp" alt="Reading Time" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="gallery-item">
+                  <img src="image/in5.webp" alt="Creative Crafts" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in7.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="gallery-item">
+                  <img src="image/in8.webp" alt="Reading Time" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="gallery-item">
+                  <img src="image/in9.webp" alt="Creative Crafts" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in10.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <!--  -->
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in11.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in12.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in13.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in14.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in15.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in16.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in17.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in18.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in19.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in20.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="gallery-item">
+                  <img src="image/in21.webp" alt="Group Learning" />
+                  <div class="overlay"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <footer data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- Logo & Description -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo">
+              <h4>BRIGHT - The Learning Center</h4>
+              <p>
+                A holistic therapy center for children with all forms of
+                developmental delay. Empowering every child to shine brighter.
+              </p>
+
+              <div class="social-icons mt-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h5>Menu</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <!-- <li><a href="#">Blog</a></li> -->
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Opening Hours</h5>
+            <p><i class="bi bi-clock"></i> Monday - Friday: 7 A.M - 6 P.M</p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Contact</h5>
+            <p>
+              <i class="bi bi-geo-alt"></i> 15th Cross Street, TNHB, Nolambur,
+              Ambattur Industrial Estate,<br />
+              Chennai, Tamil Nadu
+            </p>
+            <p><i class="bi bi-telephone"></i> Ph: 9283127274</p>
+            <p>
+              <i class="bi bi-envelope"></i>
+              <a
+                href="mailto:contact@shinebrightautism.org"
+                style="color: #fff; text-decoration: none"
+                >contact@shinebrightautism.org</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        © 2025 BRIGHT - The Learning Center. All Rights Reserved.
+      </div>
+    </footer>
+
+
+    <!-- JS -->
+    <script>
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+    </script>
+  </body>
+</html>

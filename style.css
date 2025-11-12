@@ -654,7 +654,7 @@
 
 
       footer {
-        background: linear-gradient(135deg, #4b0082, #6f42c1);
+        background: #270046;
         color: #fff;
         padding-top: 60px;
       }
@@ -744,3 +744,20 @@
           justify-content: center;
         }
       }
+
+      .why-btn {
+  background: linear-gradient(90deg, #6f42c1, #4b0082);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none; /* 🟢 ensures anchor looks like a button */
+  display: inline-block; /* 🟢 so padding works properly */
+}
+.why-btn:hover {
+  background: linear-gradient(90deg, #4b0082, #6f42c1);
+  transform: translateY(-2px);
+  color: #fff;
+}

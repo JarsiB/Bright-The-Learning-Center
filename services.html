@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Dr. Akila Palani</title>
+
+    <!-- Bootstrap & AOS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        /* background-color: #f8f9fc; */
+        color: #333;
+        overflow-x: hidden;
+      }
+
+   
+/*  */
+       .bright-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        z-index: 1000;
+        padding: 1rem 0;
+        transition: background-color 0.4s ease, box-shadow 0.4s ease,
+          padding 0.3s ease;
+      }
+
+      /* Navbar when scrolled */
+      .bright-navbar.scrolled {
+        background-color: #270046 !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 0.6rem 0;
+      }
+
+      .bright-navbar-brand span {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .bright-navbar-brand small {
+        font-size: 1.1rem;
+        color: #f2f2f2;
+        font-weight: 500;
+      }
+
+      .bright-navbar .nav-link {
+        color: white !important;
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-left: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .bright-navbar .nav-link:hover {
+        color: #ffb703 !important;
+      }
+
+      /* ✅ Responsive Fixes */
+      @media (max-width: 992px) {
+        .bright-carousel-caption h1 {
+          font-size: 2.2rem;
+        }
+        .bright-carousel-caption p {
+          font-size: 1rem;
+        }
+        .bright-btn-lg {
+          font-size: 1rem;
+          padding: 0.6rem 1.4rem;
+        }
+        .bright-navbar-brand span {
+          font-size: 1.6rem;
+        }
+        .bright-navbar-brand small {
+          font-size: 0.9rem;
+        }
+        .bright-carousel-item {
+          height: 80vh;
+        }
+      }
+      /* --- Header Section --- */
+     body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f9fc;
+  color: #333;
+  overflow-x: hidden;
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 576px) {
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+
+  .award-badge {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+  }
+}
+
+
+
+
+       .about-hero {
+        position: relative;
+        height: 90vh;
+        background: linear-gradient(
+            rgba(75, 0, 130, 0.6),
+            rgba(111, 66, 193, 0.7)
+          ),
+          url("https://img.freepik.com/premium-photo/elegant-purple-abstract-wallpaper-purple-background_692702-13930.jpg?w=740")
+            center/cover no-repeat;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .about-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 850px;
+        padding: 0 20px;
+      }
+
+      .about-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      .about-hero p {
+        font-size: 1.2rem;
+        color: #f2e9ff;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .about-hero .hero-btn {
+        background: #fff;
+        color: #4b0082;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+      }
+
+      .about-hero .hero-btn:hover {
+        background: #4b0082;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* Decorative wave divider */
+      .wave-divider {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+      }
+
+      @media (max-width: 992px) {
+        .about-hero h1 {
+          font-size: 2.4rem;
+        }
+        .about-hero p {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .about-hero {
+          height: 70vh;
+        }
+      }
+
+  h2.section-title {
+        color: #4b0082;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      p.section-subtitle {
+        text-align: center;
+        color: #6f42c1;
+        margin-bottom: 3rem;
+      }
+
+      /* Tabs */
+      .nav-pills .nav-link {
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-weight: 600;
+        color: #4b0082;
+        border: 2px solid #6f42c1;
+        margin: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-pills .nav-link.active {
+        background: linear-gradient(90deg, #6f42c1, #4b0082);
+        color: #fff !important;
+        border-color: transparent;
+      }
+
+      /* Cards */
+      .disorder-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(111, 66, 193, 0.15);
+        padding: 25px 30px;
+        margin-bottom: 25px;
+        border-left: 5px solid #6f42c1;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .disorder-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(111, 66, 193, 0.25);
+      }
+
+      .disorder-card h5 {
+        color: #4b0082;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .disorder-card p {
+        margin-bottom: 0;
+        color: #555;
+        font-size: 0.96rem;
+        line-height: 1.6;
+      }
+
+      /* Section spacing */
+      .disorder-section {
+        padding: 0px 0;
+      }
+
+      @media (max-width: 768px) {
+        .disorder-section {
+          padding: 50px 15px;
+        }
+        h2.section-title {
+          font-size: 1.8rem;
+        }
+      }
+
+
+    </style>
+  </head>
+
+  <body>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bright-navbar">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center bright-navbar-brand"
+          href="#"
+        >
+          <img
+            src="logo2.png"
+            alt="Bright Logo"
+            width="70"
+            height="70"
+            class="me-3 rounded"
+            data-aos="zoom-in"
+          />
+          <div class="d-flex flex-column lh-sm">
+            <span data-aos="zoom-in">BRIGHT</span>
+            <small data-aos="zoom-in">The Learning Center</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#brightNavbarNav"
+          aria-controls="brightNavbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="brightNavbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item"data-aos="zoom-in">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="services.html">Services</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- 💜 HERO -->
+
+
+  <section class="about-hero">
+      <div class="about-hero-content" data-aos="fade-up">
+        <h1>Services</h1>
+        
+        <!-- <a href="#ourstory" class="hero-btn">Discover Our Story</a> -->
+      </div>
+
+      <!-- Decorative Wave Divider -->
+      <svg
+        class="wave-divider"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1440 320"
+      >
+        <path
+          fill="#fff"
+          fill-opacity="1"
+          d="M0,224L48,218.7C96,213,192,203,288,186.7C384,171,480,149,576,149.3C672,149,768,171,864,181.3C960,192,1056,192,1152,181.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+        ></path>
+      </svg>
+    </section>
+
+
+
+
+        <section class="disorder-section bg-white">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+          We Help With The Following
+        </h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Comprehensive support for children with Learning Disabilities,
+          Developmental Delays, and Developmental Disorders.
+        </p>
+
+        <!-- Tabs -->
+        <ul
+          class="nav nav-pills justify-content-center mb-5 flex-wrap"
+          id="pills-tab"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="learning-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#learning"
+              type="button"
+              role="tab"
+            >
+              Learning Disabilities
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="delay-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#delay"
+              type="button"
+              role="tab"
+            >
+              Developmental Delays
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="disorder-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#disorder"
+              type="button"
+              role="tab"
+            >
+              Developmental Disorders
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="pills-tabContent">
+          <!-- Learning Disabilities -->
+          <div
+            class="tab-pane fade show active"
+            id="learning"
+            role="tabpanel"
+            data-aos="fade-up"
+          >
+            <div class="row">
+              <!-- 15 Learning Disabilities -->
+              <div class="col-md-6 col-lg-4" v-for="(item,index) in learning">
+                <div class="disorder-card">
+                  <h5>1. Dyslexia</h5>
+                  <p>Difficulty with reading, spelling, writing, and language processing.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>2. Dysgraphia</h5><p>Challenges with handwriting, spelling, and organizing thoughts on paper.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>3. Dyscalculia</h5><p>Difficulty understanding numbers, math concepts, and performing arithmetic.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>4. Auditory Processing Disorder (APD)</h5><p>Difficulty processing and interpreting auditory information despite normal hearing.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>5. Visual Processing Disorder</h5><p>Trouble interpreting visual information such as reading, writing, and spatial awareness.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>6. ADHD</h5><p>Difficulty sustaining attention, controlling impulses, and regulating activity levels.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>7. Nonverbal Learning Disabilities (NVLD)</h5><p>Trouble with nonverbal cues like body language and spatial relationships, often with strong verbal skills.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>8. Language Processing Disorder</h5><p>Difficulty understanding and using spoken language, which may impact reading and writing.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>9. Executive Functioning Disorder</h5><p>Challenges with planning, organization, memory, and managing time and tasks.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>10. Dyspraxia</h5><p>Poor motor coordination and difficulty with fine and gross motor tasks.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>11. Specific Learning Disorder (SLD)</h5><p>Difficulties in reading (dyslexia), writing (dysgraphia), and math (dyscalculia).</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>12. Central Auditory Processing Disorder (CAPD)</h5><p>Difficulty distinguishing and interpreting sounds in spoken language.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>13. Intellectual Disability (ID)</h5><p>Generalized cognitive impairments affecting learning and adaptive functioning.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>14. Processing Speed Deficits</h5><p>Difficulty completing tasks or processing information quickly.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>15. Sensory Integration Disorder (SID)</h5><p>Difficulty processing sensory input, which can impact attention and learning.</p></div></div>
+            </div>
+          </div>
+
+          <!-- Developmental Delays -->
+          <div class="tab-pane fade" id="delay" role="tabpanel" data-aos="fade-up">
+            <div class="row">
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>1. Motor Development Delays</h5><p>Gross, fine, and oral-motor delays affecting movement, coordination, and speech.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>2. Speech and Language Delays</h5><p>Difficulties in expressive, receptive, articulation, and pragmatic communication.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>3. Cognitive Delays</h5><p>Problems with problem-solving, memory, and learning new concepts.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>4. Social and Emotional Delays</h5><p>Difficulties in interaction, expressing emotions, and forming relationships.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>5. Sensory Processing Delays</h5><p>Difficulty responding appropriately to sensory input such as touch, sound, or light.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>6. Adaptive Skill Delays</h5><p>Challenges with daily living skills like dressing, feeding, and toileting.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>7. Behavioral Delays</h5><p>Trouble following rules, routines, or managing impulses and transitions.</p></div></div>
+            </div>
+          </div>
+
+          <!-- Developmental Disorders (23 points) -->
+          <div class="tab-pane fade" id="disorder" role="tabpanel" data-aos="fade-up">
+            <div class="row">
+              <!-- 23 Disorders -->
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>1. Autism Spectrum Disorder (ASD)</h5><p>Challenges with social interaction, communication, and repetitive behaviors.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>2. Attention Deficit Hyperactivity Disorder (ADHD)</h5><p>Inattention, hyperactivity, and impulsivity that affect daily functioning.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>3. Intellectual Disability (ID)</h5><p>Below-average intellectual functioning and adaptive behavior limitations.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>4. Specific Learning Disorders (SLDs)</h5><p>Difficulties in academic skills such as reading, writing, or math.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>5. Speech and Language Disorders</h5><p>Delays or difficulties in understanding or producing spoken language.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>6. Developmental Coordination Disorder (Dyspraxia)</h5><p>Difficulty with motor skills and coordination affecting physical activities.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>7. Global Developmental Delay (GDD)</h5><p>Significant delays in multiple developmental areas under age 5.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>8. Sensory Processing Disorder (SPD)</h5><p>Difficulty in receiving, processing, and responding to sensory stimuli.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>9. Social (Pragmatic) Communication Disorder</h5><p>Challenges using verbal and nonverbal communication in social contexts.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>10. Fragile X Syndrome</h5><p>Genetic condition causing intellectual disability, behavioral challenges, and physical traits.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>11. Down Syndrome</h5><p>Caused by an extra chromosome 21, leading to intellectual disability and physical features.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>12. Tourette Syndrome</h5><p>Neurological disorder with repetitive, involuntary tics or vocalizations.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>13. Oppositional Defiant Disorder (ODD)</h5><p>Behavioral disorder with defiant and disobedient behavior toward authority.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>14. Conduct Disorder (CD)</h5><p>Pattern of antisocial behavior, including aggression and rule-breaking.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>15. Rett Syndrome</h5><p>Genetic disorder affecting brain development, mainly in girls, leading to loss of motor and language skills.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>16. PDD-NOS</h5><p>Previously used term describing delays not fitting specific autism criteria.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>17. Cerebral Palsy (CP)</h5><p>Disorders affecting movement, muscle tone, and posture due to brain injury.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>18. Turner Syndrome</h5><p>Chromosomal disorder in females affecting physical and cognitive development.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>19. Klinefelter Syndrome</h5><p>Genetic condition in males involving an extra X chromosome.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>20. Williams Syndrome</h5><p>Characterized by mild intellectual disability and sociable personality traits.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>21. Landau-Kleffner Syndrome (LKS)</h5><p>Neurological disorder causing language loss and seizures in children.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>22. Childhood Apraxia of Speech (CAS)</h5><p>Motor speech disorder where children struggle to coordinate speech movements.</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="disorder-card"><h5>23. Hyperlexia & Nonverbal Learning Disorder (NVLD)</h5><p>Advanced reading ability with challenges understanding language or nonverbal cues.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <footer data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- Logo & Description -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo">
+              <h4>BRIGHT - The Learning Center</h4>
+              <p>
+                A holistic therapy center for children with all forms of
+                developmental delay. Empowering every child to shine brighter.
+              </p>
+
+              <div class="social-icons mt-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h5>Menu</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <!-- <li><a href="#">Blog</a></li> -->
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Opening Hours</h5>
+            <p><i class="bi bi-clock"></i> Monday - Friday: 7 A.M - 6 P.M</p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h5>Contact</h5>
+            <p>
+              <i class="bi bi-geo-alt"></i> 15th Cross Street, TNHB, Nolambur,
+              Ambattur Industrial Estate,<br />
+              Chennai, Tamil Nadu
+            </p>
+            <p><i class="bi bi-telephone"></i> Ph: 9283127274</p>
+            <p>
+              <i class="bi bi-envelope"></i>
+              <a
+                href="mailto:contact@shinebrightautism.org"
+                style="color: #fff; text-decoration: none"
+                >contact@shinebrightautism.org</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        © 2025 BRIGHT - The Learning Center. All Rights Reserved.
+      </div>
+    </footer>
+       <script>
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+    </script>
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+      });
+    </script>
+  </body>
+</html>
