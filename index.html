@@ -243,68 +243,31 @@
       /* -------------------------------------- */
 /* 📌 FIX HERO WIDTH & NAVBAR OVERFLOW   */
 /* -------------------------------------- */
+/* FULL SCREEN HERO FIX — SAFE */
 
-/* Make hero carousel 100% width */
-#brightHeroCarousel,
-.carousel-inner,
-.carousel-item {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-}
-
-/* Remove container padding affecting hero width */
-#brightHeroCarousel .container,
-#brightHeroCarousel .carousel-inner,
-#brightHeroCarousel .carousel-item {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-}
-
-/* Ensure full-screen behavior */
+/* Remove double scrollbar */
 html, body {
-    overflow-x: hidden !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    overflow-x: hidden !important;   /* Prevent horizontal scrolling */
+    scrollbar-width: none;           /* Firefox */
+}
+html {
+  scroll-behavior: smooth !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;                   /* Chrome, Safari */
 }
 
-/* Mobile navbar toggle fix */
-@media (max-width: 768px) {
 
-  /* Allow navbar to expand when toggled */
-  .bright-navbar {
-    height: auto !important;
-    padding: 0.5rem 0 !important;
-    overflow: visible !important;
-  }
+/* ⚠️ REMOVE this — it caused double scrollbar */
+/* .carousel-item { overflow: hidden !important; } */
 
-  /* Dropdown menu background */
-  #brightNavbarNav {
-    background-color: #270046 !important;
-    padding: 1rem 0 !important;
-    width: 100% !important;
-  }
 
-  /* Center menu items */
-  .bright-navbar .nav-link {
-    margin-left: 0 !important;
-    padding: 12px 0 !important;
-    text-align: center !important;
-    font-size: 1.1rem !important;
-  }
 
-  /* Fix container shrinking */
-  .container {
-    max-width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-}
 
-/* Make navbar width always 100% exactly */
-.bright-navbar {
-    width: 100% !important;
-}
+
+
+
 
     </style>
   </head>
