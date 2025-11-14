@@ -391,6 +391,96 @@
       </div>
     </section>
 
+<!-- Professional Book Release Section -->
+<section class="book-release py-5" style="background: #270046;">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+
+      <!-- Book Card -->
+      <div class="col-lg-10">
+        <div class="card shadow-lg border-0 rounded-5 overflow-hidden">
+          <div class="row g-0 align-items-center">
+
+            <!-- Book Cover -->
+            <div class="col-md-5 d-flex align-items-center justify-content-center p-4"
+                 style="background: #fff; transition: transform 0.3s;"
+                 onmouseover="this.style.transform='scale(1.1)';"
+                 onmouseout="this.style.transform='scale(1)';">
+              <img 
+                src="image/book1.jpg" 
+                alt="Autism Unlocked Book Cover" 
+                class="img-fluid rounded-4 shadow" 
+                style="max-height: 400px; max-width: 350px; object-fit: cover;"
+              >
+            </div>
+
+            <!-- Book Info -->
+            <div class="col-md-7 p-5 text-white">
+              <!-- Zooming Heading -->
+              <h2 class="fw-bold mb-3 zoom-heading" style="color: #ffb347; text-shadow: 1px 1px 2px #000;">
+                New Book Release!
+              </h2>
+              <p class="lead mb-4 text-black" style="line-height: 1.6;">
+                <strong>"Autism Unlocked – A Parent's Guide to Early Intervention, Therapies, and Inclusion: From Babbling to Brilliance"</strong> empowers parents to support their child's unique journey. Learn strategies for early intervention, therapies, and inclusive growth to help your child thrive and reach their full potential.
+              </p>
+              <a href="book-details.html" 
+                 class="btn btn-lg text-white fw-bold" 
+                
+                 style="background: linear-gradient(90deg, #ff7f50, #ffb347); border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                Learn More & Buy Now
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hover lift effect for card */
+  .book-release .card:hover {
+    transform: translateY(-10px);
+    transition: transform 0.4s ease;
+  }
+
+  /* Smooth button hover */
+  .book-release a.btn:hover {
+    opacity: 0.95;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .book-release .col-md-5, .book-release .col-md-7 {
+      text-align: center;
+    }
+    .book-release .col-md-7 {
+      margin-top: 20px;
+    }
+  }
+
+  /* Zoom in and out animation for heading */
+  .zoom-heading {
+    display: inline-block;
+    animation: zoomInOut 2s ease-in-out infinite;
+  }
+
+  @keyframes zoomInOut {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+</style>
+
+
+
+
+
+
+    
     <section class="services-section py-5" style="background-color: #f8f9ff">
       <div class="container text-center">
         <h2 class="fw-bold mb-2" style="color: #270046" data-aos="fade-left">Specialisations</h2>
