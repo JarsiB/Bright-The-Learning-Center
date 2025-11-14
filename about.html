@@ -380,11 +380,11 @@
 }
 
 /* Ensure full-screen behavior */
-html, body {
+/* html, body {
     overflow-x: hidden !important;
     margin: 0 !important;
     padding: 0 !important;
-}
+} */
 
 /* Mobile navbar toggle fix */
 @media (max-width: 768px) {
@@ -422,6 +422,17 @@ html, body {
 /* Make navbar width always 100% exactly */
 .bright-navbar {
     width: 100% !important;
+}
+html, body {
+    overflow-x: hidden !important;   /* Prevent horizontal scrolling */
+    scrollbar-width: none;           /* Firefox */
+}
+html {
+  scroll-behavior: smooth !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;                   /* Chrome, Safari */
 }
 
     </style>

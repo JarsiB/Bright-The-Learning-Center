@@ -222,6 +222,17 @@
 
 
 
+html, body {
+    overflow-x: hidden !important;   /* Prevent horizontal scrolling */
+    scrollbar-width: none;           /* Firefox */
+}
+html {
+  scroll-behavior: smooth !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;                   /* Chrome, Safari */
+}
 
 
 

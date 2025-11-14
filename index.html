@@ -264,6 +264,55 @@ body::-webkit-scrollbar {
 
 
 
+#brightHeroCarousel,
+#brightHeroCarousel .carousel-inner,
+#brightHeroCarousel .carousel-item {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Remove unwanted horizontal padding */
+#brightHeroCarousel .carousel-item,
+#brightHeroCarousel .carousel-inner {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Remove double scrollbar */
+
+
+/* ⚠️ REMOVE this — it caused double scrollbar */
+/* .carousel-item { overflow: hidden !important; } */
+
+
+/* Mobile navbar fix */
+@media (max-width: 768px) {
+
+  .bright-navbar {
+    height: auto !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  #brightNavbarNav {
+    background-color: #270046 !important;
+    padding: 1rem 0 !important;
+    width: 100%;
+  }
+
+  .bright-navbar .nav-link {
+    margin-left: 0 !important;
+    padding: 12px 0 !important;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+}
+
+/* Navbar always full width */
+.bright-navbar {
+    width: 100%;
+}
+
+
 
 
 
