@@ -761,3 +761,6 @@
   transform: translateY(-2px);
   color: #fff;
 }
+html {
+  scroll-behavior: smooth !important;
+}
